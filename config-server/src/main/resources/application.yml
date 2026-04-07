@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: config-server
+  profiles:
+    active: mongodb
+    
+  cloud:
+    config:
+      server:
+        mongodb:
+          collection: config
+
+  mongodb:
+    database: test
+    port: 27017
+    host: localhost
+
+logging:
+  level:
+    org.springframework.cloud.config.server.environment.MongoDbEnvironmentRepository: DEBUG
