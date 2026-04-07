@@ -8,6 +8,14 @@ import org.springframework.context.annotation.Configuration
 class DummyConfiguration(
     // Autoconfigured by Spring Cloud Config Server when profile = mongodb
     private val environmentRepository: MongoDbEnvironmentRepository,
+    // it unlikely that MongoDbEnvironmentRepository should be created via a user defined bean method
+    // org.springframework.cloud.config.server.config.MongoRepositoryConfiguration.mongoDbEnvironmentRepository
+    // creates the bean when profile "mongo" is used, it doesn't check if bean already exist.
+
+    // Ideally it could be used custom Properties bean and then using them in Configuration class.
+    // But then we dont have the same level of flexibility as that of @Value
+
+    // Need to look more into it.
 ) {
 
     /**
